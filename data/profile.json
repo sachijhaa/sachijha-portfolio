@@ -1,0 +1,158 @@
+{
+  "name": {
+    "first": "Sachi",
+    "last": "Jha",
+    "full": "Sachi Jha"
+  },
+  "email": "sachijha.14@gmail.com",
+  "phone": "+91 98109 88183",
+  "tagline": "Building AI-powered products and full-stack applications for real-world impact.",
+  "description": "Full-Stack Developer and AI/ML Engineer passionate about Generative AI, LLM applications, and creating impactful digital experiences that solve real-world problems.",
+  "roles": {
+    "short": "Software Engineer",
+    "detailed": "Full-Stack Developer | AI/ML Engineer | Gen AI Enthusiast"
+  },
+  "location": {
+    "based": "Bhopal, Madhya Pradesh, India",
+    "availability": "Open to Internships & Remote Opportunities"
+  },
+  "available": true,
+  "bio": "Hi, I'm Sachi Jha — a Computer Science undergraduate at VIT Bhopal building AI-driven products and full-stack applications. From training medical imaging models to shipping a RAG-powered knowledge assistant, I love turning research and emerging tech — Generative AI, LLMs, and intelligent agents — into software that solves real problems.",
+  "stats": [
+    { "value": "3+", "label": "Projects Shipped" },
+    { "value": "86%", "label": "DR Model Accuracy" },
+    { "value": "1", "label": "Research Publication" }
+  ],
+  "skills": [
+    "Python",
+    "C++",
+    "Java",
+    "JavaScript (ES6+)",
+    "SQL",
+    "React.js",
+    "Node.js",
+    "Express.js",
+    "Flask",
+    "FastAPI",
+    "REST APIs",
+    "Generative AI",
+    "LLM Applications",
+    "Prompt Engineering",
+    "RAG",
+    "Embeddings",
+    "Semantic Search",
+    "Vector Databases",
+    "AI Agents",
+    "Machine Learning",
+    "Scikit-Learn",
+    "Pandas",
+    "NumPy",
+    "Computer Vision",
+    "Vertex AI",
+    "MongoDB",
+    "MySQL",
+    "PostgreSQL",
+    "ChromaDB",
+    "FAISS",
+    "Git & GitHub",
+    "Docker",
+    "Oracle Cloud Infrastructure",
+    "Figma",
+    "Postman"
+  ],
+  "education": [
+    {
+      "id": 1,
+      "school": "Vellore Institute of Technology (VIT), Bhopal",
+      "degree": "B.Tech, Computer Science and Engineering",
+      "meta": "CGPA: 9.04",
+      "period": "2024",
+      "periodEnd": "2028"
+    },
+    {
+      "id": 2,
+      "school": "Delhi Public School (DPS), Ballabgarh",
+      "degree": "CBSE Class 12 · 77.8% — Class 10 · 96.04%",
+      "meta": "",
+      "period": "2017",
+      "periodEnd": "2024"
+    }
+  ],
+  "experience": [
+    {
+      "id": 1,
+      "role": "AI/ML Developer",
+      "company": "Optanex Healthcare AI Project",
+      "companyShort": "OPTANEX",
+      "type": "Research Project",
+      "location": "IIM Indore",
+      "period": "Dec 2025",
+      "periodEnd": "Jan 2026",
+      "bullets": [
+        "Developed AI models for Diabetic Retinopathy (DR) and AMD detection, achieving 86% and 96% accuracy respectively.",
+        "Worked on medical image processing, ML workflows, data-driven problem solving, and model evaluation for a real-world healthcare application.",
+        "Presented the project at IIM Indore after being selected as a finalist among 2000+ teams."
+      ],
+      "desc": "AI models for early detection of diabetic retinopathy and AMD from retinal images, built and presented at IIM Indore.",
+      "tech": ["Python", "Computer Vision", "Machine Learning", "Model Evaluation"]
+    },
+    {
+      "id": 2,
+      "role": "Open Source Contributor",
+      "company": "GirlScript Summer of Code (GSSoC)",
+      "companyShort": "GSSOC",
+      "type": "Open Source",
+      "location": "Remote",
+      "period": "May 2026",
+      "periodEnd": "Present",
+      "bullets": [
+        "Contributed to open-source projects through bug fixes, feature enhancements, and documentation.",
+        "Collaborated using Git, GitHub, and industry-standard development workflows."
+      ],
+      "desc": "Open-source contributions spanning bug fixes, feature work, and documentation across community projects.",
+      "tech": ["Git", "GitHub", "Open Source"]
+    }
+  ],
+  "projects": [
+    {
+      "id": 1,
+      "title": "KnowledgePilot",
+      "subtitle": "Enterprise AI Knowledge Assistant",
+      "type": "Generative AI / RAG Application",
+      "link": "https://github.com/sachijhaa",
+      "image": "/assets/project-knowledgepilot.jpg",
+      "tech": ["FastAPI", "RAG", "LLMs", "Embeddings", "Vector Search", "Prompt Engineering"],
+      "desc": "A Generative AI-powered knowledge assistant that lets users upload enterprise documents and query them in natural language. Built a full Retrieval-Augmented Generation pipeline - document chunking, embeddings, vector database retrieval, and LLM-based response generation - with semantic search for grounded, source-referenced answers. Backend REST APIs built with FastAPI, integrating LLM services, document processing, and vector search end-to-end."
+    },
+    {
+      "id": 2,
+      "title": "Smart Inventory & Supply Chain Management System",
+      "subtitle": "Full-Stack Business Platform",
+      "type": "Full Stack Enterprise Project",
+      "link": "https://github.com/sachijhaa",
+      "image": "/assets/project-inventory.jpg",
+      "tech": ["React", "Node.js", "Express", "MongoDB", "Socket.io", "REST API"],
+      "desc": "A full-stack inventory management platform enabling real-time stock tracking, role-based access control, and automated low-stock alerts. Integrated AI-powered demand forecasting and sales analytics dashboards for data-driven inventory planning, with real-time synchronization via Socket.io and REST APIs for scalable workflows."
+    }
+  ],
+  "publications": [
+    {
+      "id": 1,
+      "title": "Integrating AI with Agriculture for Early Detection of Apple Scab in Malus Domestica",
+      "platform": "CI2A-2026",
+      "year": "2026",
+      "link": "https://www.linkedin.com/in/sachi-jha-76bb44331/",
+      "desc": "Co-authored research on AI-driven early detection of apple scab disease using spectral signature analysis. Accepted for publication at the International Conference on Connected Intelligence for Industrial Applications (CI2A-2026)."
+    }
+  ],
+  "socials": [
+    {
+      "label": "GitHub",
+      "href": "https://github.com/sachijhaa"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/sachi-jha-76bb44331/"
+    }
+  ]
+}

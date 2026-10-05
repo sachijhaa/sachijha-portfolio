@@ -1,0 +1,37 @@
+{
+  "site": {
+    "tagline": "Portfolio of Sachi Jha"
+  },
+  "hero": {
+    "taglineHighlight": "Full-Stack Developer & AI/ML Engineer",
+    "freelanceNote": "Open to internships, hackathons, collaborations, and Gen AI / full-stack opportunities.",
+    "availableLabel": "Available for opportunities",
+    "pills": [
+      "Full-Stack Developer",
+      "AI/ML Engineer",
+      "Gen AI & LLMs",
+      "Problem Solver"
+    ],
+    "specialistStat": {
+      "value": "Full-Stack + AI",
+      "label": "Developer"
+    }
+  },
+  "interstitial": {
+    "availabilityLabel": "Availability",
+    "basedInLabel": "Based in",
+    "statLabels": [
+      "Projects\nshipped",
+      "DR model\naccuracy",
+      "Research\npublication"
+    ]
+  },
+  "footer": {
+    "eyebrow": "Available for internships, projects, and collaborations",
+    "ctaLines": [
+      "Building intelligent",
+      "Digital experiences"
+    ],
+    "ctaAccent": "together."
+  }
+}
