@@ -1,6 +1,6 @@
-# Jyoti Sinha Cinematic Portfolio
+# Sachi Jha — Portfolio
 
-A customized cinematic Next.js portfolio for Jyoti Sinha, focused on Control-M expertise, production support, enterprise automation, RPA, and AI-assisted support projects.
+Cinematic Next.js portfolio of **Sachi Jha** — Full-Stack Developer & AI/ML Engineer, CS undergrad at VIT Bhopal. Built around her Generative AI / LLM projects, full-stack work and open-source contributions (GSSoC).
 
 ## Run locally
 
@@ -15,12 +15,24 @@ Open `http://localhost:3000`.
 
 ```bash
 npm run build
+npm start
 ```
 
-## Main content files
+## Project structure
 
-- `data/profile.json` - profile, experience, featured work, links, and skills
-- `data/content.json` - section labels, hero pills, and footer copy
-- `public/assets/jyoti-hero.jpeg` - hero and intro portrait
-- `public/assets/jyoti-about.jpeg` - about portrait
-- `public/assets/jyoti-footer.jpeg` - footer portrait
+```
+app/              → routes, layout, metadata, opengraph image
+components/
+  sections/       → Hero, About, WorkExperience, Projects, Publications/Footer, VideoIntro
+  three/          → CinematicLayer (bokeh effect)
+  ui/             → Navbar and shared UI
+data/
+  profile.json    → bio, stats, skills, education, experience, projects, publications, socials
+  content.json    → hero pills, section labels, footer copy
+lib/
+  siteConfig.js   → SITE_URL
+public/
+  assets/         → images/video
+  favicons/       → favicon set + manifest.webmanifest
+styles/           → CSS Modules per component/section
+```
