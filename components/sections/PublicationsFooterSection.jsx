@@ -3,6 +3,7 @@
 
 import { useEffect, useRef, Fragment } from 'react'
 import Image from 'next/image'
+import dynamic from 'next/dynamic'
 import * as THREE from 'three'
 import { gsap } from '@/lib/gsap'
 import {
@@ -12,6 +13,8 @@ import { FiArrowUpRight, FiChevronDown } from 'react-icons/fi'
 import profile from '@/data/profile.json'
 import content from '@/data/content.json'
 import styles from '@/styles/sections/PublicationsFooterSection.module.css'
+
+const TechNetworkVisual = dynamic(() => import('@/components/three/TechNetworkVisual'), { ssr: false })
 
 const PUBS = profile.publications
 
@@ -328,20 +331,12 @@ export default function PublicationsFooterSection() {
           />
         </div>
 
-        {/* ── Mobile permanent dark overlay - keeps image visually identical across all 3 sections ── */}
+        {/* ── Mobile permanent dark overlay - keeps visual identical across all 3 sections ── */}
         <div className={styles.mobileDarkOverlay} aria-hidden />
 
-        {/* ── Floating image: starts left, moves to center ── */}
+        {/* ── Floating 3D tech neural-network visual: starts left, moves to center ── */}
         <div ref={imageWrapRef} className={styles.imageWrap}>
-          <Image
-            src="/assets/sachi-footer.jpg"
-            alt=""
-            fill
-            quality={100}
-            className={styles.imageEl}
-            sizes="(max-width: 767px) 100vw, 50vw"
-            priority={false}
-          />
+          <TechNetworkVisual />
           <div ref={imageOverlayRef} className={styles.imageOverlay} />
         </div>
 

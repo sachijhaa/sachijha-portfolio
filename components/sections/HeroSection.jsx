@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useRef, Fragment } from 'react'
-import Image from 'next/image'
 import dynamic from 'next/dynamic'
 import { FaGithub, FaLinkedinIn, FaInstagram } from 'react-icons/fa'
 import { FiArrowUpRight } from 'react-icons/fi'
@@ -12,6 +11,7 @@ import content from '@/data/content.json'
 import styles from '@/styles/sections/HeroSection.module.css'
 
 const HeroBackground = dynamic(() => import('@/components/three/HeroBackground'), { ssr: false })
+const HeroOrbVisual  = dynamic(() => import('@/components/three/HeroOrbVisual'), { ssr: false })
 
 const SOCIAL_ICON_MAP = { GitHub: FaGithub, LinkedIn: FaLinkedinIn, Instagram: FaInstagram }
 const SIDEBAR_LABELS  = ['Instagram', 'GitHub', 'LinkedIn']
@@ -96,14 +96,9 @@ export default function HeroSection() {
 
       <HeroBackground />
 
-      {/* Photo */}
+      {/* 3D Interactive Visual */}
       <div ref={photoRef} className={styles.photo}>
-        <Image
-          src="/assets/sachi-hero.jpg" alt={profile.name.full}
-          fill priority quality={100}
-          sizes="(min-width: 768px) 55vw, 100vw"
-          className={styles.photoImg}
-        />
+        <HeroOrbVisual />
       </div>
 
       {/* Social Sidebar */}

@@ -174,6 +174,114 @@ export default function ProjectsSection() {
                 </div>
 
                 <div className={styles.slideRight}>
+                  {/* Upper tech showcase visual in right column */}
+                  <div className={styles.visualShowcase} aria-hidden>
+                    {proj.id === 1 ? (
+                      <div className={styles.techCard}>
+                        <div className={styles.techCardHeader}>
+                          <div className={styles.techDots}>
+                            <span className={styles.techDot} />
+                            <span className={styles.techDot} />
+                            <span className={styles.techDot} />
+                          </div>
+                          <span className={styles.techTitle}>INVENTORY TELEMETRY · SOCKET.IO LIVE</span>
+                          <span className={styles.techStatus}>SYNCED</span>
+                        </div>
+                        <div className={styles.techBody}>
+                          <div className={styles.techChartWrap}>
+                            <div className={styles.techKpis}>
+                              <div>
+                                <span className={styles.kpiLabel}>DEMAND FORECAST</span>
+                                <span className={styles.kpiVal}>+18.4%</span>
+                              </div>
+                              <div>
+                                <span className={styles.kpiLabel}>STOCK ACCURACY</span>
+                                <span className={styles.kpiVal}>99.4%</span>
+                              </div>
+                              <div>
+                                <span className={styles.kpiLabel}>ACTIVE NODES</span>
+                                <span className={styles.kpiVal}>RBAC · 24/7</span>
+                              </div>
+                            </div>
+                            <svg viewBox="0 0 360 72" className={styles.techSvg} fill="none">
+                              <defs>
+                                <linearGradient id="invGrad" x1="0" y1="0" x2="0" y2="1">
+                                  <stop offset="0%" stopColor="#f7931e" stopOpacity="0.4" />
+                                  <stop offset="100%" stopColor="#f7931e" stopOpacity="0" />
+                                </linearGradient>
+                              </defs>
+                              <path
+                                d="M0 58 C45 52, 70 32, 115 38 C160 44, 195 16, 240 22 C285 28, 320 10, 360 14 L360 72 L0 72 Z"
+                                fill="url(#invGrad)"
+                              />
+                              <path
+                                d="M0 58 C45 52, 70 32, 115 38 C160 44, 195 16, 240 22 C285 28, 320 10, 360 14"
+                                stroke="#f7931e"
+                                strokeWidth="2"
+                              />
+                            </svg>
+                          </div>
+                          <div className={styles.techRows}>
+                            <div className={styles.techRow}>
+                              <span>Warehouse Hub A</span>
+                              <span className={styles.badgeOk}>OPTIMAL</span>
+                            </div>
+                            <div className={styles.techRow}>
+                              <span>SKU-402 · Low Stock</span>
+                              <span className={styles.badgeWarn}>AUTO-ALERT</span>
+                            </div>
+                            <div className={styles.techRow}>
+                              <span>ML Forecast Pipeline</span>
+                              <span className={styles.badgeOk}>ACTIVE</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className={styles.techCard}>
+                        <div className={styles.techCardHeader}>
+                          <div className={styles.techDots}>
+                            <span className={styles.techDot} />
+                            <span className={styles.techDot} />
+                            <span className={styles.techDot} />
+                          </div>
+                          <span className={styles.techTitle}>CODESENSE · PR #142 AUTO-REVIEW</span>
+                          <span className={styles.techStatus}>RAG 50K+ LOC</span>
+                        </div>
+                        <div className={styles.techBody}>
+                          <div className={styles.codePane}>
+                            <div className={styles.codeLine}>
+                              <span className={styles.codeNum}>42</span>
+                              <span className={styles.codeAdd}>+ const chunks = await chroma.query(diffEmbedding)</span>
+                            </div>
+                            <div className={styles.codeLine}>
+                              <span className={styles.codeNum}>43</span>
+                              <span className={styles.codeText}>  return llm.reviewInline(chunks, riskScore)</span>
+                            </div>
+                            <div className={styles.aiComment}>
+                              <span className={styles.aiBadge}>AI REVIEW</span>
+                              <span>Grounded in `src/rag/retriever.py` · Low complexity risk</span>
+                            </div>
+                          </div>
+                          <div className={styles.techRows}>
+                            <div className={styles.techRow}>
+                              <span>GitHub Webhook</span>
+                              <span className={styles.badgeOk}>200 OK</span>
+                            </div>
+                            <div className={styles.techRow}>
+                              <span>RF Bug-Risk Classifier</span>
+                              <span className={styles.badgeWarn}>SCORED</span>
+                            </div>
+                            <div className={styles.techRow}>
+                              <span>Docker · GH Actions</span>
+                              <span className={styles.badgeOk}>CI PASS</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
                   <p className={styles.desc}>{proj.desc}</p>
                   <div className={styles.stack}>
                     {proj.tech.map(t => (

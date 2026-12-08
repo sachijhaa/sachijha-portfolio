@@ -34,7 +34,8 @@
   height: 100%;
   overflow: hidden;
   border-radius: 6px;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+  background: radial-gradient(circle at 50% 42%, rgba(247, 147, 30, 0.16) 0%, #14110e 55%, #0a0908 100%);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
 }
 
 .photoImg {

@@ -121,7 +121,7 @@ export default function RootLayout({ children }) {
               jobTitle: 'Full-Stack Developer & AI Enthusiast',
               sameAs: [
                 'https://github.com/sachijhaa',
-                'https://www.linkedin.com/in/sachi-jha-76bb44331/',
+                'https://www.linkedin.com/in/sachijha09/',
               ],
             }),
           }}

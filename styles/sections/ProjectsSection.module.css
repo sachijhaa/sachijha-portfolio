@@ -116,6 +116,199 @@
   user-select: none;
 }
 
+/* ── Upper project tech showcase ─────────────── */
+.visualShowcase {
+  position: relative;
+  width: 100%;
+  margin-bottom: 0.6rem;
+  pointer-events: none;
+}
+
+.techCard {
+  width: 100%;
+  border-radius: 12px;
+  background: rgba(18, 16, 14, 0.92);
+  border: 1px solid rgba(247, 147, 30, 0.45);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 32px rgba(247, 147, 30, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+}
+
+.techCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.techDots {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.techDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.techTitle {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.techStatus {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  background: rgba(247, 147, 30, 0.12);
+  border: 1px solid rgba(247, 147, 30, 0.3);
+  padding: 0.14rem 0.48rem;
+  border-radius: 4px;
+}
+
+.techBody {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 1rem;
+  padding: 0.9rem 1.1rem;
+  align-items: center;
+}
+
+.techChartWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.techKpis {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.kpiLabel {
+  display: block;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.kpiVal {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.techSvg {
+  width: 100%;
+  height: 58px;
+}
+
+.codePane {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.68rem;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  padding: 0.65rem 0.8rem;
+}
+
+.codeLine {
+  display: flex;
+  gap: 0.65rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.codeNum {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.codeAdd {
+  color: #86efac;
+}
+
+.codeText {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.aiComment {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.2rem;
+  padding: 0.35rem 0.55rem;
+  border-radius: 5px;
+  background: rgba(247, 147, 30, 0.1);
+  border-left: 2px solid var(--accent);
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.62rem;
+}
+
+.aiBadge {
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+}
+
+.techRows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.techRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.42rem 0.65rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.badgeOk,
+.badgeWarn {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 0.12rem 0.4rem;
+  border-radius: 3px;
+}
+
+.badgeOk {
+  color: #86efac;
+  background: rgba(134, 239, 172, 0.12);
+}
+
+.badgeWarn {
+  color: var(--accent);
+  background: rgba(247, 147, 30, 0.14);
+}
+
+@media (max-width: 900px) {
+  .visualShowcase {
+    display: none;
+  }
+}
+
 /* ── Slide content ───────────────────────────── */
 .slideContent {
   position: absolute;
@@ -161,7 +354,7 @@
 }
 
 .title {
-  font-size: clamp(2.2rem, 5.5vw, 5rem);
+  font-size: clamp(2rem, 4.4vw, 4.3rem);
   font-weight: 900;
   color: #fff;
   letter-spacing: -0.03em;

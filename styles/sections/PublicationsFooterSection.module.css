@@ -2,7 +2,7 @@
 .wrapper {
   height: 300vh;
   position: relative;
-  z-index: 6;
+  z-index: 7;
 }
 
 @supports (height: 100svh) {
@@ -20,7 +20,7 @@
   background: #080808;
   display: flex;
   flex-direction: column;
-  z-index: 6;
+  z-index: 7;
 }
 
 /* ── Watermark ────────────────────────────────────────── */
@@ -69,6 +69,7 @@
     inset: 0;
     z-index: 1;
     pointer-events: none;
+    background: radial-gradient(circle at 50% 35%, rgba(247, 147, 30, 0.22) 0%, #120e0a 52%, #080706 100%);
   }
   .mobileFooterBgImg {
     object-fit: cover;
@@ -96,6 +97,7 @@
   will-change: transform, opacity, width;
   z-index: 2;
   overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, rgba(247, 147, 30, 0.18) 0%, #110e0b 55%, #070605 100%);
 }
 
 .imageEl {

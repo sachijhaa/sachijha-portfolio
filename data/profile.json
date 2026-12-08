@@ -17,7 +17,7 @@
     "availability": "Open to Internships & Remote Opportunities"
   },
   "available": true,
-  "bio": "Hi, I'm Sachi Jha — a Computer Science undergraduate at VIT Bhopal building AI-driven products and full-stack applications. From training medical imaging models to shipping a RAG-powered knowledge assistant, I love turning research and emerging tech — Generative AI, LLMs, and intelligent agents — into software that solves real problems.",
+  "bio": "Hi, I'm Sachi Jha — a Computer Science undergraduate at VIT Bhopal building AI-driven products and full-stack applications. From training medical imaging models to shipping an AI code review platform with RAG, I love turning research and emerging tech — Generative AI, LLMs, and intelligent agents — into software that solves real problems.",
   "stats": [
     { "value": "3+", "label": "Projects Shipped" },
     { "value": "86%", "label": "DR Model Accuracy" },
@@ -28,54 +28,49 @@
     "C++",
     "Java",
     "JavaScript (ES6+)",
+    "HTML5",
+    "CSS3",
     "SQL",
     "React.js",
     "Node.js",
     "Express.js",
     "Flask",
-    "FastAPI",
+    "Bootstrap",
     "REST APIs",
+    "Vite",
+    "Socket.io",
     "Generative AI",
-    "LLM Applications",
-    "Prompt Engineering",
+    "LLMs",
     "RAG",
-    "Embeddings",
-    "Semantic Search",
-    "Vector Databases",
-    "AI Agents",
-    "Machine Learning",
+    "Prompt Engineering",
     "Scikit-Learn",
     "Pandas",
     "NumPy",
-    "Computer Vision",
     "Vertex AI",
+    "ChromaDB",
+    "Computer Vision",
     "MongoDB",
     "MySQL",
     "PostgreSQL",
-    "ChromaDB",
-    "FAISS",
-    "Git & GitHub",
+    "Oracle Cloud Infrastructure (OCI)",
     "Docker",
-    "Oracle Cloud Infrastructure",
+    "GitHub Actions",
+    "CI/CD",
+    "Git",
+    "GitHub",
     "Figma",
-    "Postman"
+    "VS Code",
+    "IntelliJ IDEA",
+    "Jupyter Notebook"
   ],
   "education": [
     {
       "id": 1,
       "school": "Vellore Institute of Technology (VIT), Bhopal",
-      "degree": "B.Tech, Computer Science and Engineering",
-      "meta": "CGPA: 9.04",
-      "period": "2024",
-      "periodEnd": "2028"
-    },
-    {
-      "id": 2,
-      "school": "Delhi Public School (DPS), Ballabgarh",
-      "degree": "CBSE Class 12 · 77.8% — Class 10 · 96.04%",
-      "meta": "",
-      "period": "2017",
-      "periodEnd": "2024"
+      "degree": "B.Tech in Computer Science and Engineering",
+      "meta": "CGPA: 9.07",
+      "period": "Sep 2024",
+      "periodEnd": "Sep 2028"
     }
   ],
   "experience": [
@@ -89,8 +84,8 @@
       "period": "Dec 2025",
       "periodEnd": "Jan 2026",
       "bullets": [
-        "Developed AI models for Diabetic Retinopathy (DR) and AMD detection, achieving 86% and 96% accuracy respectively.",
-        "Worked on medical image processing, ML workflows, data-driven problem solving, and model evaluation for a real-world healthcare application.",
+        "Developed AI models for Diabetic Retinopathy (DR) and AMD detection, achieving 86% and 96% accuracy.",
+        "Worked on medical image processing and machine learning workflows.",
         "Presented the project at IIM Indore after being selected as a finalist among 2000+ teams."
       ],
       "desc": "AI models for early detection of diabetic retinopathy and AMD from retinal images, built and presented at IIM Indore.",
@@ -104,7 +99,7 @@
       "type": "Open Source",
       "location": "Remote",
       "period": "May 2026",
-      "periodEnd": "Present",
+      "periodEnd": "Ongoing",
       "bullets": [
         "Contributed to open-source projects through bug fixes, feature enhancements, and documentation.",
         "Collaborated using Git, GitHub, and industry-standard development workflows."
@@ -116,23 +111,23 @@
   "projects": [
     {
       "id": 1,
-      "title": "KnowledgePilot",
-      "subtitle": "Enterprise AI Knowledge Assistant",
-      "type": "Generative AI / RAG Application",
-      "link": "https://github.com/sachijhaa",
-      "image": "/assets/project-knowledgepilot.jpg",
-      "tech": ["FastAPI", "RAG", "LLMs", "Embeddings", "Vector Search", "Prompt Engineering"],
-      "desc": "A Generative AI-powered knowledge assistant that lets users upload enterprise documents and query them in natural language. Built a full Retrieval-Augmented Generation pipeline - document chunking, embeddings, vector database retrieval, and LLM-based response generation - with semantic search for grounded, source-referenced answers. Backend REST APIs built with FastAPI, integrating LLM services, document processing, and vector search end-to-end."
-    },
-    {
-      "id": 2,
       "title": "Smart Inventory & Supply Chain Management System",
       "subtitle": "Full-Stack Business Platform",
       "type": "Full Stack Enterprise Project",
       "link": "https://github.com/sachijhaa",
       "image": "/assets/project-inventory.jpg",
-      "tech": ["React", "Node.js", "Express", "MongoDB", "Socket.io", "REST API"],
-      "desc": "A full-stack inventory management platform enabling real-time stock tracking, role-based access control, and automated low-stock alerts. Integrated AI-powered demand forecasting and sales analytics dashboards for data-driven inventory planning, with real-time synchronization via Socket.io and REST APIs for scalable workflows."
+      "tech": ["React.js", "Node.js", "Express.js", "MongoDB", "Socket.io", "REST APIs"],
+      "desc": "A full-stack inventory management platform enabling real-time stock tracking, role-based access control, and automated low-stock alerts. Integrated sales analytics dashboards and AI-powered demand forecasting to optimize inventory planning, with real-time synchronization via Socket.io and cloud deployment for actionable operational insights."
+    },
+    {
+      "id": 2,
+      "title": "CodeSense: AI Code Review Platform",
+      "subtitle": "Automated PR Review & RAG Assistant",
+      "type": "Generative AI / DevTools Platform",
+      "link": "https://github.com/sachijhaa",
+      "image": "/assets/project-knowledgepilot.jpg",
+      "tech": ["LLMs", "RAG", "ChromaDB", "Random Forest", "Socket.io", "Docker", "GitHub Actions"],
+      "desc": "A GitHub-integrated platform that auto-reviews pull requests using LLMs and posts inline feedback via webhooks. Features a RAG-based repository assistant over ChromaDB code embeddings for file-grounded Q&A on 50k+ LOC codebases, a Random Forest bug-risk classifier on code-complexity features, real-time review streaming with Socket.io, Docker containerization, and CI/CD via GitHub Actions."
     }
   ],
   "publications": [
@@ -141,8 +136,42 @@
       "title": "Integrating AI with Agriculture for Early Detection of Apple Scab in Malus Domestica",
       "platform": "CI2A-2026",
       "year": "2026",
-      "link": "https://www.linkedin.com/in/sachi-jha-76bb44331/",
+      "link": "https://www.linkedin.com/in/sachijha09/",
       "desc": "Co-authored research on AI-driven early detection of apple scab disease using spectral signature analysis. Accepted for publication at the International Conference on Connected Intelligence for Industrial Applications (CI2A-2026)."
+    }
+  ],
+  "achievements": [
+    {
+      "id": 1,
+      "metric": "Top 2,000+",
+      "title": "IIM Indore Finalist — Optanex Healthcare AI",
+      "category": "National Competition",
+      "year": "2026",
+      "desc": "Selected as a finalist among 2,000+ teams and presented Diabetic Retinopathy (86% accuracy) and AMD (96% accuracy) detection models at IIM Indore."
+    },
+    {
+      "id": 2,
+      "metric": "CI2A-2026",
+      "title": "Research Paper Accepted for Publication",
+      "category": "IEEE / Conference Research",
+      "year": "2026",
+      "desc": "Co-authored 'Integrating AI with Agriculture for Early Detection of Apple Scab in Malus Domestica' using spectral signature analysis."
+    },
+    {
+      "id": 3,
+      "metric": "9.07 CGPA",
+      "title": "Academic Excellence at VIT Bhopal",
+      "category": "B.Tech CSE",
+      "year": "2024–2028",
+      "desc": "Maintaining a 9.07 CGPA in Computer Science and Engineering while shipping full-stack and Generative AI platforms."
+    },
+    {
+      "id": 4,
+      "metric": "GSSoC '26",
+      "title": "GirlScript Summer of Code Contributor",
+      "category": "Open Source",
+      "year": "2026",
+      "desc": "Contributing bug fixes, feature enhancements, and documentation across open-source repositories using industry Git/GitHub workflows."
     }
   ],
   "socials": [
@@ -152,7 +181,7 @@
     },
     {
       "label": "LinkedIn",
-      "href": "https://www.linkedin.com/in/sachi-jha-76bb44331/"
+      "href": "https://www.linkedin.com/in/sachijha09/"
     }
   ]
 }
