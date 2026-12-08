@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { gsap } from '@/lib/gsap'
-import { FaGithub, FaLinkedinIn, FaMedium, FaInstagram, FaYoutube } from 'react-icons/fa'
+import { FaGithub, FaLinkedinIn, FaMedium, FaInstagram, FaYoutube, FaVolumeMute, FaVolumeUp } from 'react-icons/fa'
 import profile from '@/data/profile.json'
 import styles from '@/styles/sections/AboutSection.module.css'
 
@@ -21,9 +21,87 @@ export default function AboutSection() {
   const contentRef  = useRef(null)
   const socialsRef  = useRef(null)
   const intervalRef = useRef(null)
+  const voiceMutedRef = useRef(false)
+  const boundarySeenRef = useRef(false)
 
   const [typed, setTyped] = useState(0)
   const [done,  setDone]  = useState(false)
+  const [voiceMuted, setVoiceMuted] = useState(false)
+
+  function stopSpeech() {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel()
+    }
+  }
+
+  function startSpeechReveal() {
+    clearInterval(intervalRef.current)
+    stopSpeech()
+    boundarySeenRef.current = false
+    setTyped(0)
+    setDone(false)
+
+    const canSpeak =
+      !voiceMutedRef.current &&
+      typeof window !== 'undefined' &&
+      'speechSynthesis' in window
+
+    if (canSpeak) {
+      const utter = new SpeechSynthesisUtterance(BIO)
+      utter.rate = 1.0
+      utter.pitch = 1.05
+      const voices = window.speechSynthesis.getVoices()
+      const preferred =
+        voices.find(v => /en[-_](IN|GB|US)/i.test(v.lang) && /female|samantha|zira|neerja|aria|google/i.test(v.name)) ||
+        voices.find(v => /^en/i.test(v.lang))
+      if (preferred) utter.voice = preferred
+
+      utter.onboundary = (e) => {
+        boundarySeenRef.current = true
+        clearInterval(intervalRef.current)
+        const nextIdx = Math.min(BIO.length, (e.charIndex ?? 0) + (e.charLength ?? 1))
+        setTyped(prev => (nextIdx > prev ? nextIdx : prev))
+      }
+
+      utter.onend = () => {
+        clearInterval(intervalRef.current)
+        setTyped(BIO.length)
+        setDone(true)
+      }
+
+      utter.onerror = () => {
+        // Let fallback timer finish revealing text if speech fails
+      }
+
+      window.speechSynthesis.speak(utter)
+    }
+
+    // Smooth fallback timer (yields immediately once speech onboundary fires)
+    let i = 0
+    intervalRef.current = setInterval(() => {
+      if (boundarySeenRef.current) return
+      i = Math.min(i + (canSpeak ? 1 : 6), BIO.length)
+      setTyped(i)
+      if (i >= BIO.length) {
+        clearInterval(intervalRef.current)
+        setDone(true)
+      }
+    }, canSpeak ? 55 : 16)
+  }
+
+  function toggleVoice() {
+    const next = !voiceMutedRef.current
+    voiceMutedRef.current = next
+    setVoiceMuted(next)
+    if (next) {
+      stopSpeech()
+      clearInterval(intervalRef.current)
+      setTyped(BIO.length)
+      setDone(true)
+    } else {
+      startSpeechReveal()
+    }
+  }
 
   useEffect(() => {
     const section = sectionRef.current
@@ -36,6 +114,7 @@ export default function AboutSection() {
 
     function resetAnim() {
       clearInterval(intervalRef.current)
+      stopSpeech()
       gsap.killTweensOf(photoRef.current)
       gsap.killTweensOf(contentRef.current)
       const socialIcons = socialsRef.current?.querySelectorAll('a') ?? []
@@ -53,16 +132,7 @@ export default function AboutSection() {
       gsap.to(contentRef.current, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', delay: 0.15 })
       const socialIcons = socialsRef.current?.querySelectorAll('a') ?? []
       gsap.to(socialIcons, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out', stagger: 0.1, delay: 0.5 })
-
-      let i = 0
-      intervalRef.current = setInterval(() => {
-        i = Math.min(i + 6, BIO.length)
-        setTyped(i)
-        if (i >= BIO.length) {
-          clearInterval(intervalRef.current)
-          setDone(true)
-        }
-      }, 16)
+      startSpeechReveal()
     }
 
     resetAnim()
@@ -76,6 +146,7 @@ export default function AboutSection() {
     scroller.addEventListener('scroll', onScroll, { passive: true })
     return () => {
       clearInterval(intervalRef.current)
+      stopSpeech()
       scroller.removeEventListener('scroll', onScroll)
     }
   }, [])
@@ -119,8 +190,20 @@ export default function AboutSection() {
       {/* ── Right: content ───────────────────────────── */}
       <div ref={contentRef} className={styles.content}>
 
-        {/* Who I Am - label + infinite marquee */}
-        <p className={styles.whoLabel}>Who I Am</p>
+        {/* Who I Am - label + voice toggle + infinite marquee */}
+        <div className={styles.whoRow}>
+          <p className={styles.whoLabel}>Who I Am</p>
+          <button
+            type="button"
+            className={styles.voiceBtn}
+            onClick={toggleVoice}
+            aria-label={voiceMuted ? 'Unmute bio voiceover' : 'Mute bio voiceover'}
+            title={voiceMuted ? 'Read aloud' : 'Mute voiceover'}
+          >
+            {voiceMuted ? <FaVolumeMute size={13} /> : <FaVolumeUp size={13} />}
+            <span>{voiceMuted ? 'Muted' : 'Listening'}</span>
+          </button>
+        </div>
         <div className={styles.marqueeWrap}>
           <div className={styles.marqueeTrack}>
             {[...WHO_ITEMS, ...WHO_ITEMS].map((item, i) => (

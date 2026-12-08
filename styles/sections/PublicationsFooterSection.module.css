@@ -73,8 +73,9 @@
   }
   .mobileFooterBgImg {
     object-fit: cover;
-    object-position: center top;
-    filter: brightness(0.65);
+    object-position: center 48%;
+    transform: scale(1.22);
+    filter: sepia(0.85) hue-rotate(-18deg) saturate(1.5) brightness(0.58);
   }
   /* permanent overlay - never animated, keeps image visually identical in all 3 sections */
   .mobileDarkOverlay {
@@ -97,7 +98,7 @@
   will-change: transform, opacity, width;
   z-index: 2;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 45%, rgba(247, 147, 30, 0.18) 0%, #110e0b 55%, #070605 100%);
+  background: radial-gradient(circle at 50% 50%, rgba(10, 77, 255, 0.16) 0%, #050814 55%, #03040a 100%);
 }
 
 .imageEl {

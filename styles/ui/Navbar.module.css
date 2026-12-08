@@ -75,6 +75,29 @@
   color: rgba(255, 255, 255, 0.88);
 }
 
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.resumeBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: var(--accent);
+  border: 1px solid rgba(247, 147, 30, 0.55);
+  background: rgba(247, 147, 30, 0.08);
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.resumeBtn:hover {
+  background: var(--accent);
+  color: #0a0908;
+  border-color: var(--accent);
+}
+
 .darkMode .emailBtn {
   color: rgba(255, 255, 255, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.3);
@@ -110,7 +133,7 @@
 
 @media (max-width: 767px) {
   .hamburger { display: flex; }
-  .emailBtn  { display: none; }
+  .actions   { display: none; }
 }
 
 .mobileMenu {

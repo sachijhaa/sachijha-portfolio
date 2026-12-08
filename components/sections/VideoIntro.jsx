@@ -1,8 +1,8 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import Image from 'next/image'
 import dynamic from 'next/dynamic'
+import { FaVolumeMute, FaVolumeUp } from 'react-icons/fa'
 import { gsap } from '@/lib/gsap'
 import profile from '@/data/profile.json'
 import content from '@/data/content.json'
@@ -22,8 +22,10 @@ export default function VideoIntro() {
   const scrollRef   = useRef(null)
   const bgRef       = useRef(null)
   const mainRef     = useRef(null)
+  const userMutedRef = useRef(false)
 
   const [isMobile, setIsMobile] = useState(false)
+  const [muted, setMuted]       = useState(true)
 
   useEffect(() => {
     setIsMobile(window.matchMedia('(max-width: 767px)').matches)
@@ -46,6 +48,61 @@ export default function VideoIntro() {
     const t = gsap.fromTo(els, { opacity: 0 }, { opacity: 1, duration: 1.4, ease: 'power2.out' })
     return () => t.kill()
   }, [])
+
+  // Unmute & restart main video when user clicks "Start", and pause/mute when scrolled away
+  useEffect(() => {
+    function onLoaderDismissed() {
+      const vid = mainRef.current
+      if (!vid) return
+      userMutedRef.current = false
+      vid.muted = false
+      vid.volume = 1
+      vid.currentTime = 0
+      if (bgRef.current) bgRef.current.currentTime = 0
+      const p = vid.play()
+      if (p && typeof p.then === 'function') {
+        p.then(() => setMuted(false)).catch(() => {
+          vid.muted = true
+          setMuted(true)
+        })
+      } else {
+        setMuted(false)
+      }
+    }
+
+    const scroller = document.querySelector('main')
+    function onScroll() {
+      const vid = mainRef.current
+      if (!vid || !scroller) return
+      const inView = scroller.scrollTop < window.innerHeight * 0.55
+      if (!inView) {
+        if (!vid.muted) vid.muted = true
+      } else if (!userMutedRef.current && vid.muted) {
+        vid.muted = false
+        vid.play().catch(() => {})
+      }
+    }
+
+    window.addEventListener('loader-dismissed', onLoaderDismissed)
+    scroller?.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('loader-dismissed', onLoaderDismissed)
+      scroller?.removeEventListener('scroll', onScroll)
+    }
+  }, [])
+
+  function toggleMute() {
+    const vid = mainRef.current
+    if (!vid) return
+    const nextMuted = !vid.muted
+    userMutedRef.current = nextMuted
+    vid.muted = nextMuted
+    if (!nextMuted) {
+      vid.volume = 1
+      vid.play().catch(() => {})
+    }
+    setMuted(nextMuted)
+  }
 
   function handleEnded() {
     const main = document.querySelector('main')
@@ -93,7 +150,20 @@ export default function VideoIntro() {
         <p ref={roleRef} className={styles.role}>{profile.roles.detailed}</p>
       </div>
 
-      {/* 6 - Scroll cue */}
+      {/* 6 - Audio toggle control */}
+      <div className={styles.controls}>
+        <button
+          type="button"
+          className={styles.ctrlBtn}
+          onClick={toggleMute}
+          aria-label={muted ? 'Unmute intro video' : 'Mute intro video'}
+          title={muted ? 'Unmute' : 'Mute'}
+        >
+          {muted ? <FaVolumeMute size={14} /> : <FaVolumeUp size={14} />}
+        </button>
+      </div>
+
+      {/* 7 - Scroll cue */}
       <button
         ref={scrollRef}
         className={styles.scrollCue}

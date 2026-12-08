@@ -9,7 +9,8 @@ const ACHIEVEMENTS = profile.achievements ?? []
 
 export default function AchievementsSection() {
   const sectionRef = useRef(null)
-  const cardRefs = useRef([])
+  const headerRef  = useRef(null)
+  const cardRefs   = useRef([])
 
   useEffect(() => {
     const section = sectionRef.current
@@ -19,17 +20,23 @@ export default function AchievementsSection() {
     let isActive = false
 
     function resetAnim() {
+      gsap.killTweensOf(headerRef.current)
       gsap.killTweensOf(cardRefs.current)
-      cardRefs.current.forEach(el => el && gsap.set(el, { opacity: 0, y: 24 }))
+      if (headerRef.current) gsap.set(headerRef.current, { opacity: 0, y: 26 })
+      cardRefs.current.forEach(el => el && gsap.set(el, { opacity: 0, y: 36 }))
     }
 
     function playAnim() {
       resetAnim()
+      if (headerRef.current) {
+        gsap.to(headerRef.current, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' })
+      }
       gsap.to(cardRefs.current.filter(Boolean), {
         opacity: 1,
         y: 0,
-        duration: 0.55,
-        stagger: 0.09,
+        duration: 0.65,
+        stagger: 0.1,
+        delay: 0.12,
         ease: 'power3.out',
       })
     }
@@ -48,7 +55,7 @@ export default function AchievementsSection() {
 
   return (
     <section ref={sectionRef} className={styles.section}>
-      <div className={styles.header}>
+      <div ref={headerRef} className={styles.header}>
         <div>
           <span className={styles.eyebrow}>Milestones &amp; Recognition</span>
           <h2 className={styles.heading}>Achievements</h2>

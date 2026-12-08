@@ -14,7 +14,7 @@ import profile from '@/data/profile.json'
 import content from '@/data/content.json'
 import styles from '@/styles/sections/PublicationsFooterSection.module.css'
 
-const TechNetworkVisual = dynamic(() => import('@/components/three/TechNetworkVisual'), { ssr: false })
+const ParticleSphereVisual = dynamic(() => import('@/components/three/ParticleSphereVisual'), { ssr: false })
 
 const PUBS = profile.publications
 
@@ -56,18 +56,24 @@ const VID_FRAG = `
       float s = uCanvasAspect / uVideoAspect;
       uv.x = (vUv.x - 0.5) * s + 0.5;
     }
-    vec4 tex = texture2D(uVideo, uv);
-    
+    // Crop out top/bottom black bars & bottom-left watermark, focus on cybernetic eye
+    vec2 eyeUv = (uv - 0.5) * vec2(0.84, 0.72) + vec2(0.5, 0.52);
+    vec4 tex = texture2D(uVideo, eyeUv);
+
     float fadeY =
-      smoothstep(0.0, 0.05, uv.y) *
-      smoothstep(1.0, 0.95, uv.y);
+      smoothstep(0.0, 0.08, uv.y) *
+      smoothstep(1.0, 0.92, uv.y);
     float alpha = fadeY * uOpacity;
     float lum = dot(tex.rgb, vec3(0.299, 0.587, 0.114));
-    vec3 col = mix(vec3(lum), tex.rgb, 0.72);
-    float vx = smoothstep(0.0, 0.38, abs(uv.x - 0.5) * 2.0);
-    vec3 dark = vec3(0.008, 0.008, 0.008);
-    col = mix(col, dark, vx * 0.82);
-    col *= 0.68;
+    lum = smoothstep(0.04, 0.92, lum);
+    // Re-grade cool blue eye into warm espresso-brown & #f7931e amber-orange theme
+    vec3 shadowBrown = vec3(0.055, 0.028, 0.012);
+    vec3 warmAmber   = vec3(0.97, 0.58, 0.12);
+    vec3 col = mix(shadowBrown, warmAmber, pow(lum, 0.85));
+    float vx = smoothstep(0.0, 0.42, abs(uv.x - 0.5) * 2.0);
+    vec3 dark = vec3(0.02, 0.012, 0.008);
+    col = mix(col, dark, vx * 0.85);
+    col *= 0.76;
     gl_FragColor = vec4(col, alpha);
   }
 `
@@ -140,7 +146,7 @@ export default function PublicationsFooterSection() {
       const camera = new THREE.OrthographicCamera(-W / 2, W / 2, H / 2, -H / 2, 0.1, 100)
       camera.position.z = 10
 
-      const vidTex = new THREE.TextureLoader().load('/assets/sachi-footer.jpg', (tex) => {
+      const vidTex = new THREE.TextureLoader().load('/assets/footer-eye.jpg', (tex) => {
         const img = tex.image
         if (img && img.width && img.height) {
           vidUni.uVideoAspect.value = img.width / img.height
@@ -287,12 +293,17 @@ export default function PublicationsFooterSection() {
         if (vidUni) vidUni.uOpacity.value = xfade
       }
 
-      // ── Footer text fades in ──────────────────────────────
+      // ── Footer text slides & fades in ─────────────────────
       // Mobile: p 0.72 → 0.92 | Desktop: p 0.75 → 1.0
       const footerStart = isMobile ? 0.72 : 0.75
       const footerRange = isMobile ? 0.20 : 0.25
-      const footerFade = Math.max(0, Math.min(1, (p - footerStart) / footerRange))
+      const footerFade  = Math.max(0, Math.min(1, (p - footerStart) / footerRange))
+      const slideEase   = 1 - Math.pow(1 - footerFade, 3)
       gsap.set(footerContentRef.current, { opacity: footerFade, pointerEvents: footerFade > 0.05 ? 'auto' : 'none' })
+      if (leftRef.current)      gsap.set(leftRef.current,      { y: (1 - slideEase) * 44 })
+      if (rightRef.current)     gsap.set(rightRef.current,     { y: (1 - slideEase) * 56 })
+      if (bigNameRef.current)   gsap.set(bigNameRef.current,   { y: (1 - slideEase) * 36 })
+      if (bottomBarRef.current) gsap.set(bottomBarRef.current, { y: (1 - slideEase) * 16 })
     }
 
     resetPubAnim()
@@ -321,7 +332,7 @@ export default function PublicationsFooterSection() {
         {/* ── Mobile background image (footer phase - mobile only) ── */}
         <div className={styles.mobileFooterBg}>
           <Image
-            src="/assets/sachi-mobile-footer.jpg"
+            src="/assets/footer-eye.jpg"
             alt=""
             fill
             quality={100}
@@ -334,9 +345,9 @@ export default function PublicationsFooterSection() {
         {/* ── Mobile permanent dark overlay - keeps visual identical across all 3 sections ── */}
         <div className={styles.mobileDarkOverlay} aria-hidden />
 
-        {/* ── Floating 3D tech neural-network visual: starts left, moves to center ── */}
+        {/* ── Floating 3D glowing particle sphere visual: starts left, moves to center ── */}
         <div ref={imageWrapRef} className={styles.imageWrap}>
-          <TechNetworkVisual />
+          <ParticleSphereVisual />
           <div ref={imageOverlayRef} className={styles.imageOverlay} />
         </div>
 

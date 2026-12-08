@@ -118,12 +118,22 @@ export default function Navbar() {
           </NavigationMenuList>
         </NavigationMenu>
 
-        <a
-          href={`mailto:${profile.email}`}
-          className={`${styles.emailBtn} rounded-full text-xs font-semibold px-5 h-8`}
-        >
-          Email me
-        </a>
+        <div className={styles.actions}>
+          <a
+            href="/resume"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${styles.resumeBtn} rounded-full text-xs font-semibold px-4 h-8`}
+          >
+            Resume
+          </a>
+          <a
+            href={`mailto:${profile.email}`}
+            className={`${styles.emailBtn} rounded-full text-xs font-semibold px-5 h-8`}
+          >
+            Email me
+          </a>
+        </div>
 
         <button
           className={styles.hamburger}
@@ -153,6 +163,15 @@ export default function Navbar() {
               {label}
             </button>
           ))}
+          <a
+            href="/resume"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.mobileMailLink}
+            onClick={() => setMenuOpen(false)}
+          >
+            Resume
+          </a>
           <a
             href={`mailto:${profile.email}`}
             className={styles.mobileMailLink}
